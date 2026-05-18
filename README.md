@@ -13,4 +13,20 @@ Untuk menjalankan server dan klien:
 
 Ketika sebuah pesan dikirim dari salah satu client, server akan menerima pesan tersebut lalu mencetaknya dan mengirimkan pesan itu ke semua client sehingga semua client akan menerima pesan tersebut dan mencetaknya ke terminal
 
+### Modifying Port
+![](./images/image2.png)
 
+Untuk mengubah port pada server, cukup mengubah port di `TcpListener` di fungsi `main` kemudian sesuaikan pesan printnya
+```rs
+    let listener = TcpListener::bind("127.0.0.1:8000").await?;
+    println!("listening on port 8000");
+```
+
+Setelah itu, kita juga perlu mengubah port pada client agar sesuai dengan port server yang baru. Kita bisa melakukannya dengan mengubah port di `ClientBuilder` di fungsi `main`
+
+```rs
+    let (mut ws_stream, _) =
+        ClientBuilder::from_uri(Uri::from_static("ws://127.0.0.1:8000"))
+            .connect()
+            .await?;
+```
