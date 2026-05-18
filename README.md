@@ -30,3 +30,16 @@ Setelah itu, kita juga perlu mengubah port pada client agar sesuai dengan port s
             .connect()
             .await?;
 ```
+
+### Small changes, add IP and Port
+![](./images/image3.png)
+
+Disini kita perlu melakukan perubahan pada server. Pada server, kita perlu menambahkan kode untuk mencetak "From client ip 'message'". Untuk melakukannya, cukup mengubah broadcast format pada fungsi `handle_connection`
+
+```rs
+                        if let Some(text) = msg.as_text() {
+                            println!("From client {addr:?} {text:?}");
+                            bcast_tx.send(format!("{addr:?} {text:?}"))?;
+```
+Disini server pada awalnya sudah menyimpan data address dan text dari client yang mengirim messagenya, sehingga kita cukup mengubah broadcastnya agar juga mengirim informasi address dan text tersebut ke client sehingga bisa dicetak oleh client
+
